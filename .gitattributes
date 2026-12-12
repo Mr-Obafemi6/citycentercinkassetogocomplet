@@ -1,0 +1,7 @@
+* text=auto
+
+# Ces fichiers sont utilisés dans le conteneur Linux : fins de ligne LF obligatoires.
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
+nginx.conf text eol=lf

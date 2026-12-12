@@ -7,7 +7,7 @@ coordonnées peuvent être gérés depuis l'administration.
 
 - **Frontend** : React 18 + Vite + Bootstrap 5
 - **Base de données, authentification et stockage** : Supabase
-- **Hébergement** : Vercel
+- **Hébergement** : Vercel ou Docker (Nginx)
 
 ---
 
@@ -25,7 +25,80 @@ Sans configuration Supabase, le site public fonctionne avec le contenu de
 
 ---
 
-## 2. Configurer Supabase
+## 2. Démarrer avec Docker
+
+L'image construite contient le site compilé et un serveur **Nginx**. Les clés
+Supabase sont injectées **au démarrage du conteneur** : il suffit de recréer le
+conteneur pour changer de clés, sans reconstruire l'image.
+
+### a. Préparer les variables
+
+Copiez `.env.example` en `.env`, puis renseignez les clés Supabase (voir la
+section suivante) et, si besoin, le port :
+
+```env
+VITE_SUPABASE_URL=https://xxxxxxxx.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOi...
+APP_PORT=8080
+```
+
+### b. Construire et lancer
+
+```bash
+docker compose up -d --build
+```
+
+Le site est disponible sur **http://localhost:8080** (ou sur le port défini par
+`APP_PORT`).
+
+### c. Mettre à jour le site
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+### d. Arrêter ou supprimer
+
+```bash
+docker compose down          # arrête et supprime le conteneur
+docker compose up -d         # redémarre sans reconstruire
+```
+
+### e. Sans Docker Compose
+
+```bash
+docker build -t citycenterhotel-web .
+
+docker run -d --name citycenterhotel-web -p 8080:80 \
+  -e VITE_SUPABASE_URL="https://xxxxxxxx.supabase.co" \
+  -e VITE_SUPABASE_ANON_KEY="eyJhbGciOi..." \
+  citycenterhotel-web
+```
+
+Pour changer une clé sans reconstruire l'image :
+
+```bash
+docker compose up -d --force-recreate
+```
+
+### f. HTTPS et domaine
+
+Nginx sert le site en **HTTP sur le port 8080**. Pour un nom de domaine et un
+certificat HTTPS, placez le conteneur derrière un reverse proxy (Caddy, Traefik,
+Nginx Proxy Manager…). Supabase reste hébergé sur supabase.com : il n'est pas
+inclus dans ce conteneur.
+
+Pensez à ajouter l'adresse du site dans **Supabase → Authentication → URL
+Configuration** (par exemple `http://localhost:8080` pour les tests, puis votre
+domaine de production).
+
+Le conteneur expose un `HEALTHCHECK` sur `/` et redirige toutes les routes vers
+`index.html` pour que React Router fonctionne (`/admin`, `/chambres`, etc.).
+
+---
+
+## 3. Configurer Supabase
 
 ### a. Créer le projet
 
@@ -49,15 +122,16 @@ Dans **Project Settings → API** :
 - copiez l'**URL du projet** ;
 - copiez la clé **anon public**.
 
-Créez un fichier `.env.local` à la racine (copie de `.env.example`) :
+Créez un fichier `.env` à la racine (copie de `.env.example`) :
 
 ```env
 VITE_SUPABASE_URL=https://xxxxxxxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJhbGciOi...
 ```
 
-Redémarrez `npm run dev`. La clé `anon` est publique : la sécurité est assurée
-par les politiques RLS du schéma.
+Ce même fichier `.env` est utilisé par `npm run dev` et par Docker Compose.
+Redémarrez `npm run dev` après l'avoir créé. La clé `anon` est publique : la
+sécurité est assurée par les politiques RLS du schéma.
 
 ### d. Créer le compte administrateur
 
@@ -75,7 +149,7 @@ La connexion se fait ensuite sur `/connexion`.
 
 ---
 
-## 3. Espace administrateur
+## 4. Espace administrateur
 
 | Page | Adresse | Rôle |
 | --- | --- | --- |
@@ -101,7 +175,7 @@ Les pages privées (connexion, admin) sont marquées `noindex, nofollow`.
 
 ---
 
-## 4. Déploiement Vercel
+## 5. Déploiement Vercel
 
 1. Importez le dépôt dans Vercel (framework détecté : **Vite**).
 2. Dans **Settings → Environment Variables**, ajoutez :
@@ -117,17 +191,17 @@ réécrit toutes les routes vers `index.html` pour React Router.
 
 ---
 
-## 5. Structure du projet
+## 6. Structure du projet
 
 ```
-public/                  images, favicons, robots.txt, sitemap.xml
+public/                  images, favicons, robots.txt, sitemap.xml, env.js
 src/
   components/            Navbar, Footer, formulaires, cartes, SEO…
   components/admin/      mise en page de l'administration
   context/               AuthContext (session) et ContentContext (contenu)
   data/                  contenu statique de repli
   i18n/                  dictionnaire FR → EN et contexte de langue
-  lib/supabase.js        client Supabase (variables Vite)
+  lib/supabase.js        client Supabase (env Docker ou variables Vite)
   lib/whatsapp.js        numéro WhatsApp modifiable + liens
   pages/                 pages publiques
   pages/admin/           tableau de bord et gestion du contenu
@@ -138,11 +212,15 @@ src/
 supabase/
   schema.sql             tables, RLS, bucket de stockage
   seed.sql               contenu initial
+Dockerfile               build Vite + image Nginx
+docker-compose.yml       lancement local/serveur
+docker-entrypoint.sh     injection des clés Supabase au démarrage
+nginx.conf               serveur statique, cache et routage React
 ```
 
 ---
 
-## 6. Modifier le contenu
+## 7. Modifier le contenu
 
 Le contenu courant se gère depuis `/admin`. Les fichiers `src/data/` ne servent
 plus que de contenu de secours (site non configuré ou table vide).
@@ -153,7 +231,7 @@ plus que de contenu de secours (site non configuré ou table vide).
 
 ---
 
-## 7. Scripts
+## 8. Scripts
 
 ```bash
 npm run dev      # serveur de développement
