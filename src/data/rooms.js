@@ -67,13 +67,15 @@ export const ROOMS = [
 export const FEATURED_ROOMS = ['Chambre beige', 'Chambre bleue', 'Chambre et salon'];
 
 // Message WhatsApp prêt à envoyer pour une chambre.
-export function roomBookingText(room, lang, t) {
+// `tf(fr, en)` traduit les contenus venus de la base (repli sur `t`).
+export function roomBookingText(room, lang, tf) {
+  const tr = (fr, en) => (tf ? tf(fr, en) : fr);
   const price = room.price != null ? `${room.price.toLocaleString('fr-FR')} FCFA`.replace(/[\u202f\u00a0]/g, ' ') : null;
   if (lang === 'en') {
     return [
-      `Hello, I would like to book: ${t(room.name)}.`,
+      `Hello, I would like to book: ${tr(room.name, room.nameEn)}.`,
       room.guests != null ? `- Capacity: ${room.guests} guests` : null,
-      `- Features: ${t(room.eq)}`,
+      `- Features: ${tr(room.eq, room.eqEn)}`,
       price ? `- Rate: ${price} / night` : '- Rate: please let me know the price per night',
       '- Dates: (to be specified)',
       'Could you please confirm availability and the next steps? Thank you.',
@@ -82,9 +84,9 @@ export function roomBookingText(room, lang, t) {
       .join('\n');
   }
   return [
-    `Bonjour, je souhaite réserver : ${room.name}.`,
+    `Bonjour, je souhaite réserver : ${tr(room.name, room.nameEn)}.`,
     room.guests != null ? `- Capacité : ${room.guests} personnes` : null,
-    `- Équipements : ${room.eq}`,
+    `- Équipements : ${tr(room.eq, room.eqEn)}`,
     price ? `- Tarif : ${price} / nuit` : "- Tarif : merci de m'indiquer le prix par nuit",
     '- Dates souhaitées : (à préciser)',
     'Pouvez-vous me confirmer la disponibilité et la marche à suivre ? Merci.',

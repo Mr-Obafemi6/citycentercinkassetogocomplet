@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { HOTEL } from '../data/site';
+import { useContent } from '../context/ContentContext';
 import { useLang } from '../i18n/LanguageContext';
+import { supabase } from '../lib/supabase';
 import { waLink } from '../lib/whatsapp';
 
 const FIELDS = ['name', 'email', 'phone', 'subject', 'message', 'consent'];
@@ -41,6 +42,7 @@ const fieldClass = (name, errors, touched, values) => {
 
 export default function Contact() {
   const { lang, t } = useLang();
+  const { settings } = useContent();
   const [searchParams] = useSearchParams();
   const room = searchParams.get('room');
   const sentPanel = useRef(null);
@@ -105,6 +107,25 @@ export default function Contact() {
 
     // Anti-spam : le champ caché "website" doit rester vide.
     if (values.website) return;
+
+    // Enregistrement dans l'espace administrateur (si Supabase est configuré).
+    // WhatsApp reste le canal principal : on n'attend pas la réponse.
+    if (supabase) {
+      supabase
+        .from('contact_messages')
+        .insert({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim() || null,
+          subject: SUBJECTS[values.subject] || values.subject,
+          message: values.message.trim(),
+          lang,
+          status: 'nouveau',
+        })
+        .then(({ error }) => {
+          if (error) console.warn('Message non enregistré :', error.message);
+        });
+    }
 
     const url = waLink(whatsappText());
     window.open(url, '_blank', 'noopener');
@@ -313,20 +334,20 @@ export default function Contact() {
                 <h3>{t('Coordonnées')}</h3>
                 <dl>
                   <dt>{t('Adresse')}</dt>
-                  <dd>{t('B.P. 36 Cinkassé, Région des Savanes, Togo')}</dd>
+                  <dd>{t(settings.address)}</dd>
                   <dt>{t('Téléphone')}</dt>
-                  <dd>{HOTEL.phone}</dd>
+                  <dd>{settings.phone}</dd>
                   <dt>WhatsApp</dt>
-                  <dd>{HOTEL.whatsapp}</dd>
+                  <dd>{settings.whatsapp}</dd>
                   <dt>{t('E-mail')}</dt>
-                  <dd>{HOTEL.email}</dd>
+                  <dd>{settings.email}</dd>
                 </dl>
               </div>
               <div className="mt-4">
                 <iframe
                   className="map-frame"
                   title={t('Carte : City Center Hôtel, Cinkassé')}
-                  src={HOTEL.mapEmbed}
+                  src={settings.mapEmbed}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen

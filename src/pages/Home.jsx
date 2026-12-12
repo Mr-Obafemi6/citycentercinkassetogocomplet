@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import BookingForm from '../components/BookingForm';
 import RoomCard from '../components/RoomCard';
-import { FEATURED_ROOMS, ROOMS } from '../data/rooms';
+import { useContent } from '../context/ContentContext';
 import { useLang } from '../i18n/LanguageContext';
 import { greeting, waLink } from '../lib/whatsapp';
 
@@ -16,7 +16,9 @@ const SERVICES = [
 
 export default function Home() {
   const { lang, t } = useLang();
-  const featured = FEATURED_ROOMS.map((name) => ROOMS.find((room) => room.name === name)).filter(Boolean);
+  const { rooms } = useContent();
+  const highlighted = rooms.filter((room) => room.featured);
+  const featured = (highlighted.length > 0 ? highlighted : rooms).slice(0, 3);
 
   return (
     <>
@@ -93,7 +95,7 @@ export default function Home() {
           </div>
           <div className="row g-4">
             {featured.map((room) => (
-              <div className="col-12 col-md-6 col-lg-4" key={room.name}>
+              <div className="col-12 col-md-6 col-lg-4" key={room.id || room.name}>
                 <RoomCard room={room} detailsTo="/chambres" showBooking={false} />
               </div>
             ))}

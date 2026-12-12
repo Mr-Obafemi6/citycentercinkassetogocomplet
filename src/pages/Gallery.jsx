@@ -1,17 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import Modal from 'react-bootstrap/Modal';
 import Seo from '../components/Seo';
-import { CATEGORIES, ITEMS } from '../data/gallery';
+import { useContent } from '../context/ContentContext';
 import { useLang } from '../i18n/LanguageContext';
 
 export default function Gallery() {
-  const { t } = useLang();
+  const { t, tf } = useLang();
+  const { gallery, categories } = useContent();
   const [category, setCategory] = useState('Tout');
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const touchStart = useRef(null);
 
-  const shown = category === 'Tout' ? ITEMS : ITEMS.filter((item) => item.cat === category);
+  const catLabel = (cat) => {
+    if (cat === 'Tout') return t('Tout');
+    const item = gallery.find((photo) => photo.cat === cat);
+    return tf(cat, item?.catEn);
+  };
+
+  const shown = category === 'Tout' ? gallery : gallery.filter((item) => item.cat === category);
   const current = shown[index];
 
   const move = (delta) => {
@@ -73,7 +80,7 @@ export default function Gallery() {
       <section className="pt-5">
         <div className="container">
           <div id="pills" className="d-flex flex-wrap gap-2 mb-4" role="group" aria-label={t('Catégories')}>
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 type="button"
                 key={cat}
@@ -81,7 +88,7 @@ export default function Gallery() {
                 aria-pressed={cat === category}
                 onClick={() => chooseCategory(cat)}
               >
-                {t(cat)}
+                {catLabel(cat)}
               </button>
             ))}
           </div>
@@ -93,10 +100,10 @@ export default function Gallery() {
                 className="g-item"
                 key={`${item.cat}-${item.id}`}
                 onClick={() => openAt(photoIndex)}
-                aria-label={`${t('Agrandir :')} ${t(item.cap)}`}
+                aria-label={`${t('Agrandir :')} ${tf(item.cap, item.capEn)}`}
               >
-                <img src={item.thumb} decoding="async" alt={t(item.alt)} loading="lazy" />
-                <span className="g-cap glass">{t(item.cap)}</span>
+                <img src={item.thumb} decoding="async" alt={tf(item.alt, item.capEn)} loading="lazy" />
+                <span className="g-cap glass">{tf(item.cap, item.capEn)}</span>
               </button>
             ))}
           </div>
@@ -140,9 +147,9 @@ export default function Gallery() {
         <figure className="lb-stage" id="lbStage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {current && (
             <>
-              <img id="lbImg" src={current.src} alt={t(current.alt)} />
+              <img id="lbImg" src={current.src} alt={tf(current.alt, current.capEn)} />
               <figcaption>
-                <span id="lbCap">{t(current.cap)}</span>{' '}
+                <span id="lbCap">{tf(current.cap, current.capEn)}</span>{' '}
                 <small id="lbCount">
                   {index + 1} / {shown.length}
                 </small>

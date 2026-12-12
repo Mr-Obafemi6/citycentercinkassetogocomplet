@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import RoomCard from '../components/RoomCard';
 import RoomModal from '../components/RoomModal';
-import { ROOMS } from '../data/rooms';
+import { useContent } from '../context/ContentContext';
 import { formatFcfa } from '../lib/whatsapp';
 import { useLang } from '../i18n/LanguageContext';
 
@@ -32,14 +32,20 @@ const DEFAULTS = { type: '', capacity: '0', maxPrice: 40000, sort: 'asc' };
 
 export default function Rooms() {
   const { t } = useLang();
+  const { rooms } = useContent();
   const [type, setType] = useState(DEFAULTS.type);
   const [capacity, setCapacity] = useState(DEFAULTS.capacity);
   const [maxPrice, setMaxPrice] = useState(DEFAULTS.maxPrice);
   const [sort, setSort] = useState(DEFAULTS.sort);
   const [selected, setSelected] = useState(null);
 
+  const types = useMemo(
+    () => [...new Set(rooms.map((room) => room.type).filter(Boolean))],
+    [rooms]
+  );
+
   const visible = useMemo(() => {
-    return ROOMS.filter((room) => {
+    return rooms.filter((room) => {
       if (type && room.type !== type) return false;
       if (room.guests != null && room.guests < Number(capacity)) return false;
       if (room.price != null && room.price > Number(maxPrice)) return false;
@@ -47,7 +53,7 @@ export default function Rooms() {
     }).sort((a, b) =>
       sort === 'asc' ? (a.price ?? 0) - (b.price ?? 0) : (b.price ?? 0) - (a.price ?? 0)
     );
-  }, [type, capacity, maxPrice, sort]);
+  }, [rooms, type, capacity, maxPrice, sort]);
 
   const reset = () => {
     setType(DEFAULTS.type);
@@ -92,8 +98,9 @@ export default function Rooms() {
                 onChange={(event) => setType(event.target.value)}
               >
                 <option value="">{t('Tous')}</option>
-                <option value="Chambre">{t('Chambre')}</option>
-                <option value="Chambre et salon">{t('Chambre et salon')}</option>
+                {types.map((roomType) => (
+                  <option value={roomType} key={roomType}>{t(roomType)}</option>
+                ))}
               </select>
             </div>
 
@@ -155,7 +162,7 @@ export default function Rooms() {
 
           <div className="row g-4" id="list">
             {visible.map((room) => (
-              <div className="col-md-6 col-lg-4" key={room.name}>
+              <div className="col-md-6 col-lg-4" key={room.id || room.name}>
                 <RoomCard room={room} onDetails={setSelected} />
               </div>
             ))}

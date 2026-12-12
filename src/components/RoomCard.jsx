@@ -4,21 +4,34 @@ import { roomBookingText } from '../data/rooms';
 import { formatFcfa, waLink } from '../lib/whatsapp';
 import { useLang } from '../i18n/LanguageContext';
 
-function roomFeatures(room) {
-  const features = room.eq.split('·').map((feature) => feature.trim());
-  const bedIndex = features.findIndex((feature) => feature === 'Grand lit' || feature === 'Deux lits');
+const BEDS = ['Grand lit', 'Deux lits', 'King bed', 'Twin beds'];
+
+function roomFeatures(room, lang) {
+  const source = lang === 'en' && room.eqEn ? room.eqEn : room.eq;
+  const features = String(source || '')
+    .split('·')
+    .map((feature) => feature.trim())
+    .filter(Boolean);
+  const bedIndex = features.findIndex((feature) => BEDS.includes(feature));
   const bed = bedIndex === -1 ? null : features.splice(bedIndex, 1)[0];
   return { bed, amenities: features };
 }
 
 function amenityIcon(feature) {
-  if (feature === 'Télévision') return 'bi-tv';
-  if (feature === 'Bureau') return 'bi-briefcase';
-  if (feature === 'Fauteuil' || feature === 'Fauteuils') return 'bi-person-workspace';
-  if (feature === 'Climatiseur') return 'bi-snow';
-  if (feature === 'Coin salon') return 'bi-house-heart';
+  if (feature === 'Télévision' || feature === 'TV') return 'bi-tv';
+  if (feature === 'Bureau' || feature === 'Desk') return 'bi-briefcase';
+  if (feature === 'Fauteuil' || feature === 'Fauteuils' || feature === 'Armchairs') return 'bi-person-workspace';
+  if (feature === 'Climatiseur' || feature === 'Air conditioning') return 'bi-snow';
+  if (feature === 'Coin salon' || feature === 'Lounge area') return 'bi-house-heart';
   return 'bi-check2';
 }
+
+// Les photos statiques sont des identifiants numériques ; celles téléversées
+// depuis l'admin sont des adresses complètes.
+export const photoUrl = (photo) => {
+  if (typeof photo === 'string' && (photo.startsWith('/') || photo.startsWith('http'))) return photo;
+  return `/img/photos/${photo}.jpg`;
+};
 
 export function capacityText(room, t) {
   return `${room.guests} ${t('personnes')}`;
@@ -28,14 +41,15 @@ export function priceText(room, t) {
   return room.price != null ? `${formatFcfa(room.price)} / ${t('nuit')}` : t('Prix sur demande');
 }
 
-export function RoomPhotos({ room, t }) {
+export function RoomPhotos({ room, t, tf }) {
+  const label = tf ? tf(room.name, room.nameEn) : t(room.name);
   return (
     <Carousel interval={null} indicators={false} controls keyboard wrap>
-      {room.photos.map((id, index) => (
-        <Carousel.Item key={id}>
+      {room.photos.map((photo, index) => (
+        <Carousel.Item key={photo}>
           <img
-            src={`/img/photos/${id}.jpg`}
-            alt={`${t(room.name)} – ${index + 1}/${room.photos.length}`}
+            src={photoUrl(photo)}
+            alt={`${label} – ${index + 1}/${room.photos.length}`}
             loading={index === 0 ? 'eager' : 'lazy'}
           />
         </Carousel.Item>
@@ -45,21 +59,22 @@ export function RoomPhotos({ room, t }) {
 }
 
 export default function RoomCard({ room, onDetails, detailsTo, showBooking = true }) {
-  const { lang, t } = useLang();
-  const { bed, amenities } = roomFeatures(room);
+  const { lang, t, tf } = useLang();
+  const { bed, amenities } = roomFeatures(room, lang);
+  const tr = (fr, en) => tf(fr, en);
 
   return (
     <article className="room room-card">
       <div className="ph room-car">
-        <RoomPhotos room={room} t={t} />
-        <span className="tag glass">{t(room.tag)}</span>
+        <RoomPhotos room={room} t={t} tf={tf} />
+        <span className="tag glass">{tr(room.tag, room.tagEn)}</span>
         <span className="count glass">
           {room.photos.length} {t('photos')}
         </span>
       </div>
 
       <div className="room-card-content">
-        <h3>{t(room.name)}</h3>
+        <h3>{tr(room.name, room.nameEn)}</h3>
         <div className="room-card-meta">
           {room.guests != null && (
             <span>
@@ -69,7 +84,10 @@ export default function RoomCard({ room, onDetails, detailsTo, showBooking = tru
           )}
           {bed && (
             <span>
-              <i className={`bi ${bed === 'Deux lits' ? 'bi-columns-gap' : 'bi-moon-stars'}`} aria-hidden="true" />
+              <i
+                className={`bi ${bed === 'Deux lits' || bed === 'Twin beds' ? 'bi-columns-gap' : 'bi-moon-stars'}`}
+                aria-hidden="true"
+              />
               {t(bed)}
             </span>
           )}
@@ -106,7 +124,7 @@ export default function RoomCard({ room, onDetails, detailsTo, showBooking = tru
           {showBooking && (
             <a
               className="btn btn-cch out room-card-booking"
-              href={waLink(roomBookingText(room, lang, t))}
+              href={waLink(roomBookingText(room, lang, tf))}
               target="_blank"
               rel="noopener noreferrer"
             >

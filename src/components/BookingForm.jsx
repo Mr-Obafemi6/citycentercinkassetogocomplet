@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLang } from '../i18n/LanguageContext';
+import { supabase } from '../lib/supabase';
 import { waLink } from '../lib/whatsapp';
 
 const today = new Date().toISOString().split('T')[0];
@@ -50,6 +51,25 @@ export default function BookingForm() {
       setFeedback({ error: t("Le départ doit être après l'arrivée.") });
       return;
     }
+
+    // Enregistrement de la demande dans l'espace administrateur (si configuré).
+    if (supabase) {
+      supabase
+        .from('reservations')
+        .insert({
+          check_in: arrival,
+          check_out: departure,
+          adults: Number(adults),
+          children: Number(children),
+          message: bookingText(nights),
+          lang,
+          status: 'nouvelle',
+        })
+        .then(({ error }) => {
+          if (error) console.warn('Réservation non enregistrée :', error.message);
+        });
+    }
+
     const url = waLink(bookingText(nights));
     window.open(url, '_blank', 'noopener');
     setFeedback({ url });

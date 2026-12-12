@@ -30,7 +30,14 @@ export function LanguageProvider({ children }) {
 
   const t = useCallback((text) => (lang === 'en' && DICT[text]) || text, [lang]);
 
-  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
+  // Traduit un contenu venu de la base : utilise la version anglaise si elle
+  // existe, sinon le dictionnaire historique, sinon le texte français.
+  const tf = useCallback(
+    (french, english) => (lang === 'en' && english ? english : t(french)),
+    [lang, t]
+  );
+
+  const value = useMemo(() => ({ lang, setLang, t, tf }), [lang, setLang, t, tf]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

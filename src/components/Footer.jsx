@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
-import { HOTEL, NAV } from '../data/site';
+import { useContent } from '../context/ContentContext';
+import { NAV } from '../data/site';
 import { useLang } from '../i18n/LanguageContext';
 import { greeting, waLink } from '../lib/whatsapp';
 
 export default function Footer() {
   const { lang, t } = useLang();
+  const { settings } = useContent();
   const whatsapp = waLink(greeting(lang));
 
   return (
@@ -12,13 +14,13 @@ export default function Footer() {
       <div className="container">
         <div className="row g-4">
           <div className="col-md-6 col-lg-5">
-            <h3>{t('City Center Hôtel')}</h3>
+            <h3>{settings.name || t('City Center Hôtel')}</h3>
             <p>
-              {t('B.P. 36 Cinkassé, Région des Savanes, Togo')}
+              {t(settings.address)}
               <br />
-              {HOTEL.phone} / {HOTEL.whatsapp}
+              {settings.phone} / {settings.whatsapp}
               <br />
-              {HOTEL.email}
+              {settings.email}
             </p>
             <div className="group-credit">
               <span>{t('Un établissement du')}</span>
@@ -47,11 +49,11 @@ export default function Footer() {
           <div className="col-6 col-lg-4">
             <h3>{t('Suivez-nous')}</h3>
             <p className="social">
-              <a href={HOTEL.instagram} rel="noopener noreferrer" target="_blank">
+              <a href={settings.instagram} rel="noopener noreferrer" target="_blank">
                 <i className="bi bi-instagram ig" aria-hidden="true" />
                 Instagram
               </a>
-              <a href={HOTEL.facebook} rel="noopener noreferrer" target="_blank">
+              <a href={settings.facebook} rel="noopener noreferrer" target="_blank">
                 <i className="bi bi-facebook fb" aria-hidden="true" />
                 Facebook
               </a>
@@ -63,7 +65,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="copy">{t('© 2026 City Center Hôtel. Tous droits réservés.')}</div>
+        <div className="copy">
+          <span>{t('© 2026 City Center Hôtel. Tous droits réservés.')}</span>
+          <Link className="admin-access" to="/connexion">
+            <i className="bi bi-lock" aria-hidden="true" /> {t('Espace administrateur')}
+          </Link>
+        </div>
       </div>
     </footer>
   );

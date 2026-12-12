@@ -1,7 +1,15 @@
 // Numéro WhatsApp de l'hôtel (format international, sans + ni espaces).
-export const WA_NUMBER = '22897995353';
+// Il peut être remplacé depuis l'espace administrateur (paramètres).
+export const DEFAULT_WA_NUMBER = '22897995353';
 
-export const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+let waNumber = DEFAULT_WA_NUMBER;
+
+export const setWaNumber = (value) => {
+  const digits = String(value || '').replace(/\D/g, '');
+  waNumber = digits || DEFAULT_WA_NUMBER;
+};
+
+export const waLink = (text) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
 
 export const greeting = (lang) =>
   lang === 'en'

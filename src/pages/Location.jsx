@@ -1,5 +1,5 @@
 import Seo from '../components/Seo';
-import { HOTEL } from '../data/site';
+import { useContent } from '../context/ContentContext';
 import { useLang } from '../i18n/LanguageContext';
 
 const PHOTOS = [
@@ -10,6 +10,7 @@ const PHOTOS = [
 
 export default function Location() {
   const { t } = useLang();
+  const { settings } = useContent();
 
   return (
     <>
@@ -35,7 +36,7 @@ export default function Location() {
               <iframe
                 className="map-frame"
                 title={t('Carte : City Center Hôtel, Cinkassé')}
-                src={HOTEL.mapEmbed}
+                src={settings.mapEmbed}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -46,19 +47,19 @@ export default function Location() {
                 <h3>{t('Coordonnées')}</h3>
                 <dl>
                   <dt>{t('Adresse')}</dt>
-                  <dd>{t('B.P. 36 Cinkassé, Région des Savanes, Togo')}</dd>
+                  <dd>{t(settings.address)}</dd>
                   <dt>{t('Téléphone')}</dt>
-                  <dd>{HOTEL.phone}</dd>
+                  <dd>{settings.phone}</dd>
                   <dt>WhatsApp</dt>
-                  <dd>{HOTEL.whatsapp}</dd>
+                  <dd>{settings.whatsapp}</dd>
                   <dt>{t('E-mail')}</dt>
-                  <dd>{HOTEL.email}</dd>
+                  <dd>{settings.email}</dd>
                 </dl>
                 <div className="d-flex flex-wrap gap-2">
-                  <a className="btn btn-cch" href={HOTEL.directions} target="_blank" rel="noopener noreferrer">
+                  <a className="btn btn-cch" href={settings.directions} target="_blank" rel="noopener noreferrer">
                     <i className="bi bi-geo-alt" aria-hidden="true" /> <span>{t('Itinéraire')}</span>
                   </a>
-                  <a className="btn btn-cch out" href={HOTEL.mapsShort} target="_blank" rel="noopener noreferrer">
+                  <a className="btn btn-cch out" href={settings.mapsShort} target="_blank" rel="noopener noreferrer">
                     <i className="bi bi-map" aria-hidden="true" /> <span>{t('Voir sur Google Maps')}</span>
                   </a>
                 </div>

@@ -268,6 +268,7 @@ Object.assign(DICT, {
   "La page que vous cherchez n'existe pas ou a été déplacée.": 'The page you are looking for does not exist or has been moved.',
   'Page introuvable': 'Page not found',
   "Retour à l'accueil": 'Back to home',
+  'Espace administrateur': 'Admin area',
 });
 
 export default DICT;
