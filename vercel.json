@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    { "source": "/a-propos.html", "destination": "/a-propos", "permanent": true },
+    { "source": "/chambres.html", "destination": "/chambres", "permanent": true },
+    { "source": "/equipements.html", "destination": "/equipements", "permanent": true },
+    { "source": "/galerie.html", "destination": "/galerie", "permanent": true },
+    { "source": "/emplacement.html", "destination": "/emplacement", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

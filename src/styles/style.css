@@ -1,0 +1,281 @@
+:root{--sand:#FBF8F3;--ink:#1F2933;--brand:#E5071F;--brand-d:#B80518;--teal:#056131;--coral:#D98E73;--line:#eadfce}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--sand);color:#2b3a44;font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.7}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--ink);line-height:1.1}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.2rem}
+section{padding:96px 0}
+
+/* Boutons */
+.btn-cch{background:var(--brand);border:1px solid var(--brand);color:#fff;border-radius:10px;padding:12px 28px;font-weight:500;letter-spacing:.03em;transition:.2s}
+.btn-cch:hover,.btn-cch.fill{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn-cch:hover{background:var(--brand-d);border-color:var(--brand-d);color:#fff;transform:translateY(-1px)}
+.btn-light-outline{background:transparent;color:#fff;border:2px solid #fff}
+.btn-light-outline:hover{background:#fff;color:var(--ink);border-color:#fff}
+#pills .btn-cch:not(.fill),.filters .btn-cch{background:transparent;color:var(--brand)}
+#pills .btn-cch:not(.fill):hover,.filters .btn-cch:hover{background:var(--brand);color:#fff}
+
+/* Verre */
+.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 36px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* Navbar */
+.navbar{padding:18px 0;transition:.3s}
+.navbar.solid{background:rgba(31,41,51,.42);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.18);padding:10px 0}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;letter-spacing:.04em;font-weight:500}
+.logo b{color:var(--brand);font-weight:inherit}
+.nav-link:hover{color:var(--brand)!important}
+.lang{color:#fff;font-size:.85rem;border:1px solid rgba(255,255,255,.5);padding:4px 10px}
+@media(max-width:1199px){.navbar-collapse{background:rgba(31,41,51,.92);margin-top:10px;padding:16px}}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:flex-start;position:relative;padding:120px 0 290px;
+background:linear-gradient(100deg,rgba(31,41,51,.82),rgba(31,41,51,.35)),url(/img/photos/1661.jpg) center 62%/cover #056131}
+.hero>.container{width:100%}
+.hero .row-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero h1{color:#fff;font-style:italic;font-size:clamp(2.6rem,7vw,5.4rem)}
+.hero p{max-width:460px;font-size:1.1rem}
+.book{border-radius:18px;position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:1000px;padding:22px 26px;color:#fff}
+.book label{font-size:.8rem;color:rgba(255,255,255,.85)}
+.book .form-control,.book .form-select{background-color:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.45);border-radius:0;padding-left:0;box-shadow:none;color-scheme:dark}
+.book .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E")}
+.book option{color:var(--ink)}
+#bookMsg:empty{display:none}
+
+/* Intro */
+.intro-img{aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 14px 40px rgba(31,41,51,.18)}
+.intro-img.wide{aspect-ratio:4/3}
+
+/* Chambres */
+.room{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(31,41,51,.08);padding-bottom:20px;transition:.25s;height:100%}
+.room:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(31,41,51,.14)}
+.room>*:not(.ph){margin-left:20px;margin-right:20px}
+.room .btn{width:calc(100% - 40px)}
+.ph{position:relative;min-height:300px;overflow:hidden}
+.ph-a{background:linear-gradient(160deg,#f0606f,#E5071F)}
+.ph-b{background:linear-gradient(160deg,#3f9a69,#056131)}
+.ph-c{background:linear-gradient(160deg,#4a5b69,#1F2933)}
+.tag{position:absolute;top:14px;left:14px;font-size:.82rem;color:#fff;padding:3px 14px;border-radius:99px}
+.room h3{font-size:1.7rem;margin:18px 0 4px}
+.room .meta{font-size:.9rem;color:var(--teal)}
+.room .price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.room .price b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;color:var(--ink)}
+
+/* Expériences */
+.exp{background:var(--ink);color:#d7e2e8}
+.exp h2{color:#fff}
+.xt{min-height:240px;height:100%;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:18px}
+.xt-tall{min-height:496px}
+.xt h3{color:#fff;font-size:1.4rem;margin:0;padding:8px 18px}
+
+/* Avis */
+.qsec{background:radial-gradient(circle at 20% 30%,#9cc7cc 0,transparent 45%),radial-gradient(circle at 80% 70%,#e8b98f 0,transparent 45%),var(--sand)}
+.quote{max-width:720px;padding:48px 32px;text-align:center}
+.glass-light{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 36px rgba(31,41,51,.08)}
+.quote blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--ink);line-height:1.3}
+.carousel-indicators [data-bs-target]{background-color:var(--brand);width:8px;height:8px;border-radius:50%;border:0}
+
+/* Footer */
+footer{background:#1F2933;color:#b8c2c9;padding:64px 0 28px;font-size:.95rem}
+footer h3{color:#fff;font-size:1.3rem}
+footer .form-control{background:transparent;border:1px solid #44525e;color:#fff;border-radius:0}
+.copy{border-top:1px solid #34424d;margin-top:40px;padding-top:18px;font-size:.85rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--teal);color:#fff;padding:10px 18px;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+@media(max-width:991px){.hero{padding-bottom:380px}.xt-tall{min-height:260px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Pages internes */
+.navbar.inner{background:var(--ink);padding:10px 0}
+.nav-link.active{color:var(--brand)!important}
+.page-head{background:linear-gradient(rgba(31,41,51,.9),rgba(31,41,51,.9)),url(/img/photos/1661.jpg) center/cover;color:#d7e2e8;padding:150px 0 60px}
+.page-head h1{color:#fff;font-size:clamp(2.4rem,5vw,4rem);margin-bottom:.5rem}
+.filters{background:#fff;border-radius:18px;padding:20px 22px;margin:0;box-shadow:0 8px 30px rgba(31,41,51,.08)}
+.filters label{font-size:.8rem;color:var(--teal);display:block}
+.filters .form-select{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0;box-shadow:none;background-color:transparent}
+.filters .form-range::-webkit-slider-thumb{background:var(--brand)}
+.filters .form-range::-moz-range-thumb{background:var(--brand)}
+.ph-d{background:linear-gradient(160deg,#8fb9a8,#4e8f77)}
+
+/* Galerie */
+.masonry{columns:3 280px;column-gap:16px}
+.g-item{border-radius:14px;position:relative;display:block;width:100%;margin:0 0 16px;padding:0;border:0;overflow:hidden;break-inside:avoid;cursor:zoom-in;background:var(--ink)}
+.g-item img{display:block;width:100%;height:auto;transition:transform .6s}
+.g-item:hover img,.g-item:focus-visible img{transform:scale(1.05)}
+.g-cap{position:absolute;left:12px;bottom:12px;color:#fff;font-size:.85rem;padding:4px 14px;opacity:0;transition:.25s}
+.g-item:hover .g-cap,.g-item:focus-visible .g-cap{opacity:1}
+@media(hover:none){.g-cap{opacity:1}}
+.g-item:focus-visible,.lb-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.modal-lb .modal-content{background:rgba(6,18,26,.95);border:0;border-radius:0}
+.lb-stage{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 70px 30px}
+.lb-stage img{max-width:100%;max-height:78vh;object-fit:contain}
+.lb-stage figcaption{color:#fff;margin-top:14px;text-align:center}
+.lb-stage small{color:#9fb2bd;margin-left:8px}
+.lb-btn{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;color:#fff;font-size:2rem;line-height:1;cursor:pointer;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lb-btn:hover{background:var(--brand)}
+.lb-close{top:16px;right:16px}
+.lb-prev,.lb-next{top:50%;margin-top:-24px}
+.lb-prev{left:16px}.lb-next{right:16px}
+@media(max-width:575px){.lb-stage{padding:70px 12px 20px}.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}}
+
+/* Sélecteur de langue */
+.lang{border-radius:8px;display:flex;align-items:center;gap:2px;border:1px solid rgba(255,255,255,.5);padding:2px 6px}
+.lang button{background:none;border:0;color:rgba(255,255,255,.65);font:inherit;font-size:.85rem;padding:2px 6px;cursor:pointer}
+.lang button.on{color:#fff;font-weight:500;box-shadow:inset 0 -2px 0 var(--brand)}
+.lang button:focus-visible{outline:2px solid var(--brand)}
+.lang span{color:rgba(255,255,255,.4)}
+
+/* Contact */
+.cform{background:#fff;border-radius:18px;padding:36px;box-shadow:0 8px 30px rgba(31,41,51,.08)}
+.cform label{font-size:.8rem;color:var(--teal);display:block}
+.cform .form-check-label{color:#2b3a44;font-size:.9rem}
+.cform .form-control,.cform .form-select{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0;box-shadow:none;background-color:transparent}
+.cform textarea{resize:vertical}
+.cform .form-control:focus,.cform .form-select:focus{border-bottom-color:var(--brand)}
+.cform .form-check-input:checked{background-color:var(--brand);border-color:var(--brand)}
+.cform .form-check-input:focus{box-shadow:0 0 0 .2rem rgba(229,7,31,.25)}
+.cform .form-control.is-invalid,.cform .form-select.is-invalid,.cform .is-invalid{border-bottom-color:#b3402f}
+.cform .form-control.is-valid,.cform .form-select.is-valid,.cform .is-valid{border-bottom-color:var(--teal)}
+.cform .form-check-input.is-invalid{border-color:#b3402f}
+.invalid-feedback{color:#b3402f;font-size:.85rem}
+.cform small{color:#6b7c86}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.info{background:var(--ink);color:#d7e2e8;padding:32px;border-radius:18px}
+.info h3{color:#fff;font-size:1.6rem;margin-bottom:16px}
+.info dl{margin:0}.info dt{font-size:.8rem;color:var(--brand);font-weight:400;margin-top:12px}.info dd{margin:0}
+
+/* Icônes et drapeaux */
+.flag{display:inline-block;width:20px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:2px;background-size:100% 100%;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.flag-fr{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2' preserveAspectRatio='none'><rect width='1' height='2' fill='%23002395'/><rect x='1' width='1' height='2' fill='%23fff'/><rect x='2' width='1' height='2' fill='%23ED2939'/></svg>")}
+.flag-en{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='none'><clipPath id='s'><path d='M0,0 v30 h60 v-30 z'/></clipPath><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><g clip-path='url(%23s)'><path d='M0,0 v30 h60 v-30 z' fill='%23012169'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/></g></svg>")}
+.lang button .flag{opacity:.6}.lang button.on .flag{opacity:1}
+.lang button{display:inline-flex;align-items:center}
+
+.amount{display:inline-flex;align-items:baseline;gap:8px}
+.amount .bi,.money{color:#056131;font-size:1.1rem}
+.money{margin-right:2px}
+
+.wa{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-weight:400}
+.wa .bi{color:#25D366;font-size:1.4rem;line-height:1}
+.social a{display:block;color:inherit;text-decoration:none}
+.social a:hover{color:#fff}
+.social .bi{margin-right:8px}
+.social .ig{color:#E4405F}.social .fb{color:#4C8BF5}.social .wa-i{color:#25D366}
+.alert-err{margin-top:16px;padding:12px 16px;border-left:3px solid #b3402f;background:#fbeeea;color:#7a2a1d;font-size:.9rem}
+.alert-err a{color:inherit;font-weight:500}
+
+
+/* ===== Style 1 : services, restaurant, appel WhatsApp ===== */
+.svc{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:-40px;position:relative;z-index:2}
+.svc>div{background:#fff;border-radius:18px;padding:22px 12px;text-align:center;box-shadow:0 8px 26px rgba(31,41,51,.08);transition:.2s}
+.svc>div:hover{transform:translateY(-4px)}
+.svc h3{font-size:1.25rem;margin:0}
+.chip{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin:0 auto 10px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}.svc>a:last-child{grid-column:1/-1}}
+.cta{background:var(--teal);color:#fff;border-radius:26px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);margin:0}
+.cta p{margin:6px 0 0;opacity:.9}
+.cta .btn-cch{background:#fff;color:var(--teal);border-color:#fff}
+.cta .btn-cch:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+
+
+/* Pages équipements, à propos, emplacement */
+.eq-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:0 8px 26px rgba(31,41,51,.1)}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{position:relative;padding-left:28px;margin:6px 0}
+.facts li::before{content:"✓";position:absolute;left:12px;color:var(--teal);font-weight:700}
+.team figure{margin:0}
+.team img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.team figcaption{text-align:center;margin-top:8px;font-size:.95rem}
+.map-frame{width:100%;min-height:380px;height:100%;border:0;border-radius:18px}
+.rooms-masonry a{display:block;break-inside:avoid;margin-bottom:16px}
+.rooms-masonry img{display:block;width:100%;height:auto;border-radius:14px}
+a.xt{text-decoration:none}
+.foot-links a{display:block}
+.navbar-nav .nav-link{padding-left:.6rem;padding-right:.6rem}
+
+/* Cartes de chambres : carrousel de photos */
+.room-car{min-height:0;height:300px}
+.room-car .carousel,.room-car .carousel-inner,.room-car .carousel-item{height:100%}
+.room-car .carousel-item img{width:100%;height:100%;object-fit:cover;display:block}
+.room-car .tag{z-index:3}
+.room-car .count{position:absolute;right:14px;bottom:12px;z-index:3;color:#fff;font-size:.78rem;padding:2px 12px;border-radius:99px}
+.room-car .carousel-control-prev,.room-car .carousel-control-next{width:14%;z-index:2}
+
+/* Cartes de chambres */
+.room-list-section,.featured-rooms{background:#F8F7F4}
+.room-card{display:flex;flex-direction:column;padding:0;border:1px solid #EAE6E2;border-radius:18px;box-shadow:0 6px 22px rgba(41,41,41,.07);transition:transform .25s ease,box-shadow .25s ease}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(41,41,41,.12)}
+.room-card>.room-car{height:260px;flex:none}
+.room-card .room-card-content{display:flex;flex:1;flex-direction:column;margin:0;padding:20px}
+.room-card h3{font-size:1.55rem;font-weight:500;color:#292929;margin:0 0 12px}
+.room-card-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:#858585;font-size:.9rem}
+.room-card-meta span{display:inline-flex;align-items:center;gap:7px}
+.room-card-meta .bi{color:#8D263B;font-size:1rem}
+.room-card-amenities{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 24px}
+.room-card-amenities li{display:inline-flex;align-items:center;gap:6px;border:1px solid #EAE6E2;border-radius:999px;padding:5px 10px;color:#858585;font-size:.78rem;line-height:1.35}
+.room-card-amenities .bi{color:#8D263B}
+.room-card-bottom{margin-top:auto}
+.room-card-price{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #EAE6E2;padding-top:14px;margin-bottom:16px}
+.room-card-price>span{color:#858585;font-size:.82rem;line-height:1.3}
+.room-card-price strong{color:#8D263B;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:600;line-height:1.2}
+.room-card-price small{color:#858585;font-size:.78rem}
+.room-card .room-card-action,.room-card .room-card-booking{width:100%;margin:0;border-radius:8px}
+.room-card .room-card-action{background:#8D263B;border-color:#8D263B;color:#fff;font-size:.9rem;font-weight:500;padding:11px 14px}
+.room-card .room-card-action:hover{background:#702031;border-color:#702031;transform:translateY(-1px)}
+.room-card .room-card-booking{margin-top:8px;color:#8D263B;border-color:#8D263B}
+.room-card .room-card-booking:hover{background:#8D263B;border-color:#8D263B;color:#fff}
+@media(max-width:575px){.room-card>.room-car{height:240px}.room-card .room-card-content{padding:18px}}
+@media(prefers-reduced-motion:reduce){.room-card{transition:none}.room-card:hover{transform:none}}
+
+.btn-cch.out{background:transparent;color:var(--brand)}
+.btn-cch.out:hover{background:var(--brand);color:#fff}
+.room .btn+.btn{margin-top:.5rem}
+#roomBody .carousel-item img{width:100%;max-height:62vh;object-fit:contain;background:#111;display:block}
+.rd{margin:0 0 16px}.rd dt{font-size:.8rem;color:var(--teal);font-weight:400;margin-top:10px}.rd dd{margin:0}
+
+/* Logo de l'hôtel dans la barre de navigation (sur pastille blanche pour rester lisible sur toutes les photos) */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo-img{height:44px;width:auto;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+@media(max-width:400px){.logo-img{height:34px}}
+
+
+/* Bouton WhatsApp flottant : uniquement l'icône, ronde et verte (sans carré ni texte) */
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;display:grid;place-items:center;
+width:60px;height:60px;padding:0;background:#25D366;color:#fff;border-radius:50%;text-decoration:none;
+box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s}
+.wa:hover,.wa:focus-visible{transform:scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.32);color:#fff}
+.wa .bi{color:#fff;font-size:2rem;line-height:1;background:none;width:auto;height:auto;margin:0}
+
+/* Icône WhatsApp dans les boutons de réservation : pastille blanche avec le logo vert */
+.btn .bi-whatsapp{display:inline-grid;place-items:center;width:1.75em;height:1.75em;margin-right:.45em;vertical-align:middle;
+border-radius:50%;background:#fff;color:#25D366;font-size:1.05em;line-height:1}
+.btn .bi-whatsapp::before{line-height:1}
+
+
+/* Logo du Groupe Boukari S.A. (pied de page sur pastille blanche, page À propos) */
+.group-credit{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:.85rem;color:#b8c2c9}
+.group-logo{height:52px;width:auto;display:block}
+.group-logo-about{display:block;height:90px;width:auto;margin:4px 0 16px}
+
+
+/* Logo du Groupe Boukari dans la barre de navigation, après « City Center » */
+.logo-sep{display:block;width:1px;height:30px;margin:0 4px 0 12px;background:rgba(255,255,255,.45)}
+.logo-group{display:block;height:44px;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+@media(max-width:575px){.logo-sep,.logo-group{display:none}}
+
+
+/* Services de l'accueil : vraies photos en arrière-plan */
+.svc-tile{position:relative;display:flex;align-items:flex-end;min-height:200px;padding:16px;border-radius:18px;overflow:hidden;
+background-size:cover;background-position:center;box-shadow:0 8px 26px rgba(31,41,51,.14);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.svc-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,41,51,0) 35%,rgba(31,41,51,.78) 100%)}
+.svc-tile h3{position:relative;color:#fff;font-size:1.5rem;margin:0;line-height:1.1;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.svc-tile:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(31,41,51,.22)}
+.svc-tile.no-photo{background:linear-gradient(150deg,#0b7a43,#056131)}
+.svc-tile.no-photo .bi{position:absolute;top:18px;left:18px;font-size:2.3rem;color:rgba(255,255,255,.9)}
+@media(max-width:900px){.svc-tile{min-height:170px}}
+
+
+/* Services inclus (page Chambres) */
+.incl{list-style:none;padding:0;margin:0}
+.incl li>div{height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 10px;background:#fff;border-radius:16px;box-shadow:0 8px 26px rgba(31,41,51,.08)}
+.incl .bi{font-size:1.8rem;color:var(--teal)}
+.incl span{font-size:.95rem;line-height:1.3}

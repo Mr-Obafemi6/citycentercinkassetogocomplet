@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--citycentercinkasstogo-r5b.com/sitemap.xml
