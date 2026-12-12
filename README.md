@@ -82,7 +82,33 @@ Pour changer une clé sans reconstruire l'image :
 docker compose up -d --force-recreate
 ```
 
-### f. HTTPS et domaine
+### f. Utiliser l'image déjà construite (sans compiler)
+
+À chaque envoi sur `main`, GitHub Actions construit l'image et la publie sur
+GitHub Container Registry :
+
+```bash
+docker pull ghcr.io/mr-obafemi6/citycentercinkassetogocomplet:latest
+
+docker run -d --name citycenterhotel-web -p 8080:80 \
+  -e VITE_SUPABASE_URL="https://xxxxxxxx.supabase.co" \
+  -e VITE_SUPABASE_ANON_KEY="eyJhbGciOi..." \
+  ghcr.io/mr-obafemi6/citycentercinkassetogocomplet:latest
+```
+
+L'image est **privée** par défaut : pour la tirer depuis un serveur, connectez
+d'abord ce serveur avec un jeton GitHub ayant le droit `read:packages` :
+
+```bash
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u Mr-Obafemi6 --password-stdin
+```
+
+Vous pouvez aussi rendre le paquet public dans **GitHub → Packages → le paquet →
+Package settings → Change visibility**.
+
+Le workflow se trouve dans `.github/workflows/docker.yml`.
+
+### g. HTTPS et domaine
 
 Nginx sert le site en **HTTP sur le port 8080**. Pour un nom de domaine et un
 certificat HTTPS, placez le conteneur derrière un reverse proxy (Caddy, Traefik,
